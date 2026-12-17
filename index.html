@@ -1,0 +1,1698 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase - Premium Online Shopping</title>
+
+<style>
+:root {
+    --bg:#0c1020;
+    --panel:#171d30;
+    --card:#202941;
+    --text:#ffffff;
+    --muted:#aab3c5;
+    --accent:#795cff;
+    --accent2:#00d4ff;
+    --border:#39445d;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+body.light {
+    --bg:#f3f5fb;
+    --panel:#ffffff;
+    --card:#ffffff;
+    --text:#202438;
+    --muted:#687087;
+    --border:#d8deea;
+}
+
+button,input,select {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+    border:0;
+    border-radius:8px;
+    padding:10px 14px;
+    background:var(--accent);
+    color:white;
+    transition:.25s;
+}
+
+button:hover {
+    transform:translateY(-2px);
+    filter:brightness(1.15);
+}
+
+header {
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--panel);
+    padding:16px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    box-shadow:0 3px 15px #0003;
+}
+
+.logo {
+    font-size:27px;
+    font-weight:900;
+    color:var(--accent2);
+}
+
+.logo span {
+    color:var(--text);
+}
+
+nav {
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+nav a {
+    color:var(--text);
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover {
+    color:var(--accent2);
+}
+
+.hero {
+    margin:25px 5%;
+    padding:55px 7%;
+    border-radius:22px;
+    min-height:320px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    background:linear-gradient(115deg,#21164d,#174a67);
+    overflow:hidden;
+}
+
+.hero-content {
+    max-width:570px;
+}
+
+.tag {
+    display:inline-block;
+    background:#ffffff20;
+    color:#8ff2ff;
+    padding:8px 13px;
+    border-radius:20px;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.hero h1 {
+    font-size:clamp(32px,5vw,55px);
+    line-height:1.1;
+    margin-bottom:15px;
+}
+
+.hero p {
+    color:#d7e3f4;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.hero img {
+    width:38%;
+    max-height:260px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.section {
+    padding:25px 5%;
+}
+
+.heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.heading h2 {
+    font-size:27px;
+}
+
+.muted {
+    color:var(--muted);
+    font-size:13px;
+}
+
+.features {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    padding:10px 5% 25px;
+}
+
+.feature {
+    background:var(--panel);
+    padding:18px;
+    border-radius:13px;
+}
+
+.feature span {
+    font-size:25px;
+}
+
+.feature b {
+    display:block;
+    margin:8px 0;
+}
+
+.toolbar {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.toolbar input,
+.toolbar select,
+.coupon-input {
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+    padding:12px;
+    border-radius:9px;
+    outline:none;
+}
+
+.toolbar input {
+    flex:1;
+    min-width:190px;
+}
+
+.category-list {
+    display:flex;
+    gap:9px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+}
+
+.category-list button {
+    background:var(--panel);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+.category-list button.active {
+    background:var(--accent);
+    color:white;
+}
+
+.product-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+}
+
+.product {
+    background:var(--card);
+    border-radius:15px;
+    padding:12px;
+    position:relative;
+    overflow:hidden;
+    transition:.25s;
+    border:1px solid #ffffff0c;
+    animation:fade .4s;
+}
+
+@keyframes fade {
+    from {
+        opacity:0;
+        transform:translateY(12px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.product:hover {
+    transform:translateY(-6px);
+    box-shadow:0 12px 28px #0004;
+}
+
+.image-wrap {
+    height:185px;
+    position:relative;
+    background:white;
+    border-radius:11px;
+    overflow:hidden;
+}
+
+.product img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.product:hover img {
+    transform:scale(1.06);
+}
+
+.product-badge {
+    position:absolute;
+    top:9px;
+    left:9px;
+    background:#ff5c7a;
+    color:white;
+    padding:6px 9px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.wish-btn {
+    position:absolute;
+    top:8px;
+    right:8px;
+    background:#111b;
+    color:white;
+    border-radius:50%;
+    width:35px;
+    height:35px;
+    padding:0;
+    font-size:18px;
+}
+
+.wish-btn.selected {
+    color:#ff5478;
+}
+
+.product h3 {
+    font-size:16px;
+    margin:13px 0 7px;
+}
+
+.product .desc {
+    font-size:12px;
+    color:var(--muted);
+    min-height:28px;
+}
+
+.rating {
+    color:#ffc94b;
+    font-size:13px;
+    margin:9px 0;
+}
+
+.price-row {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:10px 0;
+}
+
+.price {
+    font-size:19px;
+    font-weight:bold;
+    color:#00dca7;
+}
+
+.old-price {
+    text-decoration:line-through;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.add-btn {
+    width:100%;
+    margin-top:5px;
+}
+
+.secondary-btn {
+    width:100%;
+    margin-top:7px;
+    background:#303952;
+}
+
+.empty {
+    text-align:center;
+    padding:35px;
+    color:var(--muted);
+    grid-column:1/-1;
+}
+
+.cart-area {
+    padding:35px 5%;
+    background:var(--panel);
+    margin-top:35px;
+}
+
+.cart-layout {
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:25px;
+}
+
+.cart-box,.summary {
+    background:var(--card);
+    padding:20px;
+    border-radius:14px;
+}
+
+.cart-item {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.cart-item img {
+    width:65px;
+    height:65px;
+    object-fit:cover;
+    border-radius:9px;
+    background:white;
+}
+
+.cart-item-info {
+    flex:1;
+}
+
+.cart-item-info p {
+    font-size:13px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.quantity {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:7px;
+}
+
+.quantity button {
+    padding:5px 10px;
+}
+
+.remove {
+    background:#e64d65;
+    padding:7px 9px;
+}
+
+.summary p {
+    display:flex;
+    justify-content:space-between;
+    margin:14px 0;
+}
+
+.summary hr {
+    border:0;
+    border-top:1px solid var(--border);
+    margin:15px 0;
+}
+
+.summary .grand {
+    font-size:21px;
+    font-weight:bold;
+}
+
+.coupon-row {
+    display:flex;
+    gap:7px;
+    margin:15px 0;
+}
+
+.coupon-row input {
+    min-width:0;
+    width:100%;
+}
+
+.message {
+    font-size:12px;
+    color:#00dca7;
+}
+
+.compare-table {
+    width:100%;
+    border-collapse:collapse;
+    text-align:left;
+    min-width:400px;
+}
+
+.compare-table th,.compare-table td {
+    border-bottom:1px solid var(--border);
+    padding:13px;
+}
+
+.table-wrap {
+    overflow-x:auto;
+    background:var(--card);
+    padding:12px;
+    border-radius:12px;
+}
+
+.newsletter {
+    text-align:center;
+    background:var(--panel);
+    border-radius:15px;
+    margin:20px 5%;
+    padding:30px 15px;
+}
+
+.newsletter form {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+.newsletter input {
+    padding:12px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    max-width:300px;
+    width:100%;
+}
+
+footer {
+    text-align:center;
+    padding:30px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.modal {
+    position:fixed;
+    inset:0;
+    background:#000b;
+    z-index:50;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show {
+    display:flex;
+}
+
+.modal-content {
+    background:var(--panel);
+    color:var(--text);
+    border-radius:17px;
+    padding:22px;
+    max-width:520px;
+    width:100%;
+    position:relative;
+}
+
+.modal-content img {
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    border-radius:12px;
+    background:white;
+    margin:12px 0;
+}
+
+.close {
+    position:absolute;
+    right:15px;
+    top:12px;
+    background:#303952;
+}
+
+.toast {
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#00b887;
+    color:#071b17;
+    padding:14px 20px;
+    border-radius:10px;
+    z-index:80;
+    opacity:0;
+    transform:translateY(15px);
+    transition:.3s;
+    pointer-events:none;
+}
+
+.toast.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+#topButton {
+    position:fixed;
+    bottom:25px;
+    left:25px;
+    border-radius:50%;
+    width:48px;
+    height:48px;
+    font-size:20px;
+    z-index:30;
+    display:none;
+}
+
+@media(max-width:950px) {
+    .product-grid {
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        flex-wrap:wrap;
+    }
+
+    nav {
+        gap:12px;
+    }
+
+    .hero img {
+        display:none;
+    }
+
+    .hero {
+        padding:40px 25px;
+    }
+
+    .features {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .product-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    .image-wrap {
+        height:140px;
+    }
+
+    .cart-layout {
+        grid-template-columns:1fr;
+    }
+
+    .heading h2 {
+        font-size:22px;
+    }
+}
+
+@media(max-width:380px) {
+    .product-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="logo">Shop<span>Ease.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#cart">Cart 🛒 <span id="cartCount">0</span></a>
+        <a href="#wishlistSection">Wishlist ♡</a>
+        <a href="#compareSection">Compare</a>
+    </nav>
+
+    <button onclick="toggleTheme()" id="themeBtn">☀️</button>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">✨ YOUR ONE-STOP SHOPPING DESTINATION</span>
+
+        <h1>Find Your Style.<br>Love Your Shopping.</h1>
+
+        <p>
+            Discover amazing products, exciting deals and everyday
+            essentials at fantastic prices.
+        </p>
+
+        <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Explore Products →
+        </button>
+    </div>
+
+    <img
+        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
+        alt="Shopping store">
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+    <div class="feature">
+        <span>🚚</span>
+        <b>Fast Delivery</b>
+        <small class="muted">Quick doorstep delivery</small>
+    </div>
+
+    <div class="feature">
+        <span>🔒</span>
+        <b>Secure Shopping</b>
+        <small class="muted">Safe shopping experience</small>
+    </div>
+
+    <div class="feature">
+        <span>💎</span>
+        <b>Best Quality</b>
+        <small class="muted">Quality products</small>
+    </div>
+
+    <div class="feature">
+        <span>🎁</span>
+        <b>Special Offers</b>
+        <small class="muted">Exciting discounts</small>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section" id="products">
+
+    <div class="heading">
+        <div>
+            <h2>Explore Products 🛍️</h2>
+            <p class="muted">Find something you will love</p>
+        </div>
+
+        <span class="muted" id="resultCount"></span>
+    </div>
+
+    <div class="toolbar">
+        <input
+            id="search"
+            placeholder="🔍 Search products..."
+            oninput="renderProducts()">
+
+        <select id="sort" onchange="renderProducts()">
+            <option value="default">Sort: Recommended</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
+    </div>
+
+    <div class="category-list" id="categories"></div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+</section>
+
+<!-- WISHLIST -->
+
+<section class="section" id="wishlistSection">
+    <div class="heading">
+        <h2>♡ Your Wishlist</h2>
+        <span class="muted">Your favourite products</span>
+    </div>
+
+    <div id="wishlistItems" class="muted">
+        No favourite products yet.
+    </div>
+</section>
+
+<!-- COMPARE -->
+
+<section class="section" id="compareSection">
+    <div class="heading">
+        <h2>⚖️ Compare Products</h2>
+        <span class="muted">Compare up to 3 products</span>
+    </div>
+
+    <div id="compareItems"></div>
+</section>
+
+<!-- RECENTLY VIEWED -->
+
+<section class="section">
+    <div class="heading">
+        <h2>🕒 Recently Viewed</h2>
+    </div>
+
+    <div id="recentItems" class="product-grid">
+        <div class="empty">No recently viewed products.</div>
+    </div>
+</section>
+
+<!-- CART -->
+
+<section class="cart-area" id="cart">
+
+    <div class="heading">
+        <h2>🛒 Your Shopping Cart</h2>
+        <span class="muted">Review your order</span>
+    </div>
+
+    <div class="cart-layout">
+
+        <div class="cart-box">
+            <div id="cartItems">
+                Your cart is empty. Start shopping!
+            </div>
+        </div>
+
+        <div class="summary">
+
+            <h3>Order Summary</h3>
+
+            <div class="coupon-row">
+                <input
+                    class="coupon-input"
+                    id="coupon"
+                    placeholder="Coupon code">
+
+                <button onclick="applyCoupon()">Apply</button>
+            </div>
+
+            <div id="couponMessage" class="message"></div>
+
+            <hr>
+
+            <p>
+                <span>Subtotal</span>
+                <b id="subtotal">₹0</b>
+            </p>
+
+            <p>
+                <span>Discount</span>
+                <b id="discount">₹0</b>
+            </p>
+
+            <p>
+                <span>Delivery</span>
+                <b id="delivery">₹0</b>
+            </p>
+
+            <hr>
+
+            <p class="grand">
+                <span>Total</span>
+                <span id="total">₹0</span>
+            </p>
+
+            <p class="muted" id="shippingNote">
+                Add products to your cart.
+            </p>
+
+            <button style="width:100%" onclick="checkout()">
+                Place Order →
+            </button>
+
+            <button
+                onclick="clearCart()"
+                style="width:100%;margin-top:10px;background:#e64d65">
+                🗑️ Clear Cart
+            </button>
+
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+    <h2>📩 Join Our Newsletter</h2>
+
+    <p class="muted" style="margin-top:12px">
+        Get updates about new products and offers.
+    </p>
+
+    <form onsubmit="subscribe(event)">
+        <input
+            id="emailInput"
+            type="email"
+            required
+            placeholder="Enter your email">
+
+        <button type="submit">Subscribe</button>
+    </form>
+
+    <p id="subscribeMessage" class="message" style="margin-top:12px"></p>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2 class="logo">ShopEase.</h2>
+
+    <p>Happy Shopping. Happy Living.</p>
+
+    <p>© 2026 ShopEase | HTML, CSS and JavaScript Project</p>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+
+<div class="modal" id="quickModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">✕</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- NOTIFICATION -->
+
+<div class="toast" id="toast"></div>
+
+<!-- BACK TO TOP -->
+
+<button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑
+</button>
+
+<script>
+
+// ======================================
+// 1. PRODUCT DATABASE - 29 PRODUCTS
+// ======================================
+
+const products = [
+
+{id:1,name:"Smartphone",cat:"Electronics",price:14999,old:17999,rating:4.8,tag:"BEST SELLER",desc:"Latest smartphone with amazing features.",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600"},
+
+{id:2,name:"Laptop",cat:"Electronics",price:45999,old:52999,rating:4.9,tag:"HOT DEAL",desc:"Powerful laptop for work and study.",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600"},
+
+{id:3,name:"Wireless Headphones",cat:"Electronics",price:1499,old:1999,rating:4.5,tag:"SALE",desc:"Enjoy music with wireless freedom.",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30b?w=600"},
+
+{id:4,name:"Smart Watch",cat:"Electronics",price:2499,old:3299,rating:4.4,tag:"POPULAR",desc:"Track your daily activities in style.",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+
+{id:5,name:"Running Shoes",cat:"Fashion",price:1999,old:2599,rating:4.6,tag:"TRENDING",desc:"Comfortable shoes for everyday use.",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+
+{id:6,name:"Digital Camera",cat:"Electronics",price:5999,old:6999,rating:4.7,tag:"SALE",desc:"Capture your favourite memories.",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600"},
+
+{id:7,name:"Travel Backpack",cat:"Fashion",price:999,old:1499,rating:4.3,tag:"DEAL",desc:"Spacious bag for travel and college.",img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+
+{id:8,name:"Sunglasses",cat:"Accessories",price:799,old:1199,rating:4.2,tag:"POPULAR",desc:"Stylish sunglasses for sunny days.",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"},
+
+{id:9,name:"Bluetooth Speaker",cat:"Electronics",price:1299,old:1799,rating:4.5,tag:"SALE",desc:"Portable speaker with rich sound.",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600"},
+
+{id:10,name:"Premium Perfume",cat:"Beauty",price:899,old:1299,rating:4.4,tag:"SPECIAL",desc:"A refreshing fragrance for every day.",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"},
+
+{id:11,name:"Gaming Chair",cat:"Home",price:7999,old:9999,rating:4.6,tag:"HOT DEAL",desc:"Comfortable chair for gaming and work.",img:"https://images.unsplash.com/photo-1598300056393-4aac492f4344?w=600"},
+
+{id:12,name:"Mechanical Keyboard",cat:"Electronics",price:1599,old:2199,rating:4.5,tag:"TRENDING",desc:"Stylish keyboard for gaming and typing.",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600"},
+
+{id:13,name:"Leather Handbag",cat:"Fashion",price:2199,old:2999,rating:4.7,tag:"NEW",desc:"Elegant handbag for everyday style.",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+
+{id:14,name:"Casual T-Shirt",cat:"Fashion",price:599,old:899,rating:4.2,tag:"SALE",desc:"Soft and comfortable casual wear.",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+
+{id:15,name:"Sneakers",cat:"Fashion",price:1799,old:2399,rating:4.5,tag:"POPULAR",desc:"Modern sneakers for casual outfits.",img:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=600"},
+
+{id:16,name:"Face Care Set",cat:"Beauty",price:1299,old:1699,rating:4.3,tag:"NEW",desc:"Daily skincare essentials collection.",img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600"},
+
+{id:17,name:"Wrist Watch",cat:"Accessories",price:1899,old:2499,rating:4.6,tag:"BEST SELLER",desc:"Classic design for every occasion.",img:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600"},
+
+{id:18,name:"Desk Lamp",cat:"Home",price:899,old:1199,rating:4.1,tag:"DEAL",desc:"Modern lamp for your study table.",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"},
+
+{id:19,name:"Coffee Maker",cat:"Home",price:3499,old:4299,rating:4.5,tag:"SALE",desc:"Make your favourite coffee at home.",img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600"},
+
+{id:20,name:"Sofa Chair",cat:"Home",price:8999,old:10999,rating:4.7,tag:"PREMIUM",desc:"Comfortable seating for your home.",img:"https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600"},
+
+{id:21,name:"Tablet",cat:"Electronics",price:12999,old:15999,rating:4.6,tag:"HOT DEAL",desc:"Great for entertainment and learning.",img:"https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600"},
+
+{id:22,name:"Water Bottle",cat:"Accessories",price:399,old:599,rating:4.1,tag:"DEAL",desc:"Reusable bottle for daily hydration.",img:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600"},
+
+{id:23,name:"Makeup Kit",cat:"Beauty",price:1599,old:2199,rating:4.4,tag:"POPULAR",desc:"Beauty essentials for your collection.",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600"},
+
+{id:24,name:"Wall Clock",cat:"Home",price:699,old:999,rating:4.2,tag:"NEW",desc:"Beautiful clock for your living room.",img:"https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600"},
+
+{id:25,name:"Gaming Mouse",cat:"Electronics",price:899,old:1299,rating:4.6,tag:"NEW",desc:"RGB gaming mouse with smooth control.",img:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=600"},
+
+{id:26,name:"Travel Suitcase",cat:"Accessories",price:2999,old:3999,rating:4.5,tag:"HOT DEAL",desc:"Spacious suitcase for your journeys.",img:"https://images.unsplash.com/photo-1565026057447-bc90a3dceb87?w=600"},
+
+{id:27,name:"Table Lamp",cat:"Home",price:1199,old:1599,rating:4.3,tag:"POPULAR",desc:"Elegant lamp for your bedroom.",img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"},
+
+{id:28,name:"Women's Handbag",cat:"Fashion",price:1799,old:2499,rating:4.7,tag:"TRENDING",desc:"Beautiful handbag for everyday use.",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+
+{id:29,name:"Skincare Cream",cat:"Beauty",price:699,old:999,rating:4.4,tag:"SPECIAL",desc:"Daily skincare and moisturizing cream.",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"}
+
+];
+
+
+// ======================================
+// 2. GLOBAL VARIABLES
+// ======================================
+
+let activeCategory = "All";
+
+let cart = JSON.parse(localStorage.getItem("shopCart") || "[]");
+
+let wishlist = JSON.parse(localStorage.getItem("shopWish") || "[]");
+
+let recentlyViewed = JSON.parse(localStorage.getItem("shopRecent") || "[]");
+
+let compareList = [];
+
+let couponApplied = false;
+
+
+// ======================================
+// 3. COMMON FUNCTIONS
+// ======================================
+
+const money = n => "₹" + n.toLocaleString("en-IN");
+
+function saveData() {
+    localStorage.setItem("shopCart", JSON.stringify(cart));
+    localStorage.setItem("shopWish", JSON.stringify(wishlist));
+    localStorage.setItem("shopRecent", JSON.stringify(recentlyViewed));
+}
+
+function notify(message) {
+    let t = document.getElementById("toast");
+
+    t.textContent = message;
+    t.classList.add("show");
+
+    setTimeout(() => {
+        t.classList.remove("show");
+    }, 2200);
+}
+
+
+// ======================================
+// 4. CATEGORY FILTER
+// ======================================
+
+function renderCategories() {
+
+    let cats = [
+        "All",
+        "Electronics",
+        "Fashion",
+        "Beauty",
+        "Home",
+        "Accessories"
+    ];
+
+    document.getElementById("categories").innerHTML =
+        cats.map(c => `
+            <button
+                class="${activeCategory === c ? "active" : ""}"
+                onclick="chooseCategory('${c}')">
+                ${c}
+            </button>
+        `).join("");
+}
+
+function chooseCategory(c) {
+    activeCategory = c;
+    renderCategories();
+    renderProducts();
+}
+
+
+// ======================================
+// 5. DISPLAY PRODUCTS
+// ======================================
+
+function renderProducts() {
+
+    let search = document.getElementById("search").value.toLowerCase();
+
+    let sort = document.getElementById("sort").value;
+
+    let list = products.filter(p =>
+
+        (activeCategory === "All" || p.cat === activeCategory) &&
+
+        (p.name.toLowerCase().includes(search) ||
+         p.desc.toLowerCase().includes(search))
+
+    );
+
+    if(sort === "low") {
+        list.sort((a,b) => a.price - b.price);
+    }
+
+    if(sort === "high") {
+        list.sort((a,b) => b.price - a.price);
+    }
+
+    if(sort === "rating") {
+        list.sort((a,b) => b.rating - a.rating);
+    }
+
+    document.getElementById("resultCount").textContent =
+        list.length + " products found";
+
+    document.getElementById("productGrid").innerHTML =
+
+        list.length ? list.map(p => `
+
+            <article class="product">
+
+                <div class="image-wrap">
+
+                    <img
+                        src="${p.img}"
+                        alt="${p.name}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/202638/ffffff?text=Product+Image'">
+
+                    <span class="product-badge">${p.tag}</span>
+
+                    <button
+                        class="wish-btn ${wishlist.includes(p.id) ? "selected" : ""}"
+                        onclick="toggleWish(${p.id})">
+
+                        ${wishlist.includes(p.id) ? "♥" : "♡"}
+
+                    </button>
+
+                </div>
+
+                <h3>${p.name}</h3>
+
+                <p class="desc">${p.desc}</p>
+
+                <div class="rating">
+                    ★★★★★ <span style="color:var(--muted)">${p.rating}</span>
+                </div>
+
+                <div class="price-row">
+                    <span class="price">${money(p.price)}</span>
+                    <span class="old-price">${money(p.old)}</span>
+                </div>
+
+                <button class="add-btn" onclick="addCart(${p.id})">
+                    🛒 Add to Cart
+                </button>
+
+                <button class="secondary-btn" onclick="quickView(${p.id})">
+                    Quick View
+                </button>
+
+                <button class="secondary-btn" onclick="addCompare(${p.id})">
+                    ⚖️ Compare
+                </button>
+
+            </article>
+
+        `).join("") :
+
+        `<div class="empty">😕 No products found. Try another search.</div>`;
+}
+
+
+// ======================================
+// 6. ADD TO CART
+// ======================================
+
+function addCart(id) {
+
+    let item = cart.find(x => x.id === id);
+
+    if(item) {
+        item.qty++;
+    } else {
+        cart.push({id:id, qty:1});
+    }
+
+    saveData();
+    updateCart();
+
+    notify("Product added to cart!");
+}
+
+
+// ======================================
+// 7. UPDATE CART
+// ======================================
+
+function updateCart() {
+
+    let box = document.getElementById("cartItems");
+
+    let subtotal = 0;
+
+    document.getElementById("cartCount").textContent =
+        cart.reduce((s,x) => s+x.qty, 0);
+
+    if(!cart.length) {
+
+        box.innerHTML =
+            '<div class="empty">🛒 Your cart is empty. Start shopping!</div>';
+
+    } else {
+
+        box.innerHTML = cart.map((item,index) => {
+
+            let p = products.find(x => x.id === item.id);
+
+            subtotal += p.price * item.qty;
+
+            return `
+
+                <div class="cart-item">
+
+                    <img src="${p.img}" alt="${p.name}">
+
+                    <div class="cart-item-info">
+
+                        <b>${p.name}</b>
+
+                        <p>${money(p.price)} each</p>
+
+                        <div class="quantity">
+
+                            <button onclick="changeQty(${index},-1)">−</button>
+
+                            <span>${item.qty}</span>
+
+                            <button onclick="changeQty(${index},1)">+</button>
+
+                        </div>
+
+                    </div>
+
+                    <button class="remove" onclick="removeCart(${index})">
+                        ✕
+                    </button>
+
+                </div>
+
+            `;
+
+        }).join("");
+    }
+
+    let discount = couponApplied ? Math.round(subtotal * 0.10) : 0;
+
+    let delivery = subtotal === 0 || subtotal >= 2000 ? 0 : 50;
+
+    let total = subtotal - discount + delivery;
+
+    document.getElementById("subtotal").textContent = money(subtotal);
+
+    document.getElementById("discount").textContent = "-" + money(discount);
+
+    document.getElementById("delivery").textContent =
+        delivery === 0 ? "FREE" : money(delivery);
+
+    document.getElementById("total").textContent = money(total);
+
+    document.getElementById("shippingNote").textContent =
+
+        subtotal === 0
+        ? "Add products to your cart."
+
+        : subtotal >= 2000
+        ? "🎉 You unlocked free delivery!"
+
+        : "Add " + money(2000-subtotal) + " more for free delivery.";
+
+    saveData();
+}
+
+
+// ======================================
+// 8. QUANTITY UPDATE
+// ======================================
+
+function changeQty(index,n) {
+
+    cart[index].qty += n;
+
+    if(cart[index].qty <= 0) {
+        cart.splice(index,1);
+    }
+
+    updateCart();
+}
+
+
+// ======================================
+// 9. REMOVE CART ITEM
+// ======================================
+
+function removeCart(index) {
+
+    cart.splice(index,1);
+
+    updateCart();
+
+    notify("Product removed.");
+}
+
+
+// ======================================
+// 10. WISHLIST
+// ======================================
+
+function toggleWish(id) {
+
+    if(wishlist.includes(id)) {
+
+        wishlist = wishlist.filter(x => x !== id);
+
+        notify("Removed from wishlist.");
+
+    } else {
+
+        wishlist.push(id);
+
+        notify("Added to wishlist ♥");
+    }
+
+    saveData();
+
+    renderProducts();
+
+    renderWishlist();
+}
+
+function renderWishlist() {
+
+    let box = document.getElementById("wishlistItems");
+
+    if(!wishlist.length) {
+        box.innerHTML = "No favourite products yet.";
+        return;
+    }
+
+    box.innerHTML = wishlist.map(id => {
+
+        let p = products.find(x => x.id === id);
+
+        return `
+
+            <span style="
+                display:inline-block;
+                background:var(--card);
+                padding:10px;
+                margin:5px;
+                border-radius:9px">
+
+                ${p.name} - ${money(p.price)}
+
+                <button onclick="addCart(${p.id})">Add</button>
+
+                <button class="remove" onclick="toggleWish(${p.id})">✕</button>
+
+            </span>
+
+        `;
+
+    }).join("");
+}
+
+
+// ======================================
+// 11. QUICK VIEW
+// ======================================
+
+function quickView(id) {
+
+    addRecentlyViewed(id);
+
+    let p = products.find(x => x.id === id);
+
+    document.getElementById("modalBody").innerHTML = `
+
+        <h2>${p.name}</h2>
+
+        <img src="${p.img}" alt="${p.name}">
+
+        <p>${p.desc}</p>
+
+        <p class="rating">★★★★★ ${p.rating}/5</p>
+
+        <h2 class="price">${money(p.price)}</h2>
+
+        <button onclick="addCart(${p.id});closeModal()">
+            Add to Cart
+        </button>
+
+    `;
+
+    document.getElementById("quickModal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("quickModal").classList.remove("show");
+}
+
+function closeOutside(e) {
+    if(e.target.id === "quickModal") {
+        closeModal();
+    }
+}
+
+
+// ======================================
+// 12. PRODUCT COMPARISON
+// ======================================
+
+function addCompare(id) {
+
+    if(compareList.includes(id)) {
+        notify("Already added for comparison!");
+        return;
+    }
+
+    if(compareList.length >= 3) {
+        notify("Maximum 3 products can be compared!");
+        return;
+    }
+
+    compareList.push(id);
+
+    renderCompare();
+
+    notify("Product added to comparison!");
+}
+
+function renderCompare() {
+
+    let box = document.getElementById("compareItems");
+
+    if(compareList.length === 0) {
+        box.innerHTML = '<p class="muted">No products selected.</p>';
+        return;
+    }
+
+    box.innerHTML = `
+
+        <div class="table-wrap">
+
+            <table class="compare-table">
+
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Rating</th>
+                    <th>Action</th>
+                </tr>
+
+                ${compareList.map(id => {
+
+                    let p = products.find(x => x.id === id);
+
+                    return `
+
+                        <tr>
+
+                            <td>${p.name}</td>
+
+                            <td>${money(p.price)}</td>
+
+                            <td>⭐ ${p.rating}</td>
+
+                            <td>
+                                <button class="remove"
+                                onclick="removeCompare(${id})">
+                                    Remove
+                                </button>
+                            </td>
+
+                        </tr>
+
+                    `;
+
+                }).join("")}
+
+            </table>
+
+        </div>
+
+    `;
+}
+
+function removeCompare(id) {
+
+    compareList = compareList.filter(x => x !== id);
+
+    renderCompare();
+}
+
+
+// ======================================
+// 13. RECENTLY VIEWED
+// ======================================
+
+function addRecentlyViewed(id) {
+
+    recentlyViewed = recentlyViewed.filter(x => x !== id);
+
+    recentlyViewed.unshift(id);
+
+    recentlyViewed = recentlyViewed.slice(0,4);
+
+    saveData();
+
+    renderRecent();
+}
+
+function renderRecent() {
+
+    let box = document.getElementById("recentItems");
+
+    if(recentlyViewed.length === 0) {
+
+        box.innerHTML =
+            '<div class="empty">No recently viewed products.</div>';
+
+        return;
+    }
+
+    box.innerHTML = recentlyViewed.map(id => {
+
+        let p = products.find(x => x.id === id);
+
+        return `
+
+            <div class="product">
+
+                <img
+                    src="${p.img}"
+                    alt="${p.name}"
+                    style="width:100%;height:150px;object-fit:cover;border-radius:10px">
+
+                <h3>${p.name}</h3>
+
+                <p class="price">${money(p.price)}</p>
+
+                <button onclick="addCart(${p.id})">
+                    Add to Cart
+                </button>
+
+            </div>
+
+        `;
+
+    }).join("");
+}
+
+
+// ======================================
+// 14. COUPON CODE
+// ======================================
+
+function applyCoupon() {
+
+    let code = document.getElementById("coupon").value.trim().toUpperCase();
+
+    let msg = document.getElementById("couponMessage");
+
+    if(code === "SHOP10") {
+
+        couponApplied = true;
+
+        msg.textContent = "✓ 10% discount applied!";
+
+    } else {
+
+        couponApplied = false;
+
+        msg.textContent = "Invalid coupon. Try SHOP10.";
+    }
+
+    updateCart();
+}
+
+
+// ======================================
+// 15. CLEAR CART
+// ======================================
+
+function clearCart() {
+
+    if(cart.length === 0) {
+        notify("Your cart is already empty!");
+        return;
+    }
+
+    if(confirm("Are you sure you want to clear the cart?")) {
+
+        cart = [];
+
+        couponApplied = false;
+
+        document.getElementById("coupon").value = "";
+
+        document.getElementById("couponMessage").textContent = "";
+
+        updateCart();
+
+        notify("Cart cleared successfully!");
+    }
+}
+
+
+// ======================================
+// 16. NEWSLETTER SUBSCRIPTION
+// ======================================
+
+function subscribe(event) {
+
+    event.preventDefault();
+
+    let email = document.getElementById("emailInput").value;
+
+    document.getElementById("subscribeMessage").textContent =
+        "Thanks for subscribing, " + email + "!";
+
+    document.getElementById("emailInput").value = "";
+}
+
+
+// ======================================
+// 17. DARK / LIGHT MODE
+// ======================================
+
+function toggleTheme() {
+
+    document.body.classList.toggle("light");
+
+    let light = document.body.classList.contains("light");
+
+    document.getElementById("themeBtn").textContent =
+        light ? "🌙" : "☀️";
+
+    localStorage.setItem("shopTheme", light ? "light" : "dark");
+}
+
+
+// ======================================
+// 18. CHECKOUT
+// ======================================
+
+function checkout() {
+
+    if(!cart.length) {
+        notify("Your cart is empty!");
+        return;
+    }
+
+    let subtotal = cart.reduce((s,x) => {
+
+        let p = products.find(y => y.id === x.id);
+
+        return s + p.price * x.qty;
+
+    },0);
+
+    let discount = couponApplied ? Math.round(subtotal * 0.10) : 0;
+
+    let delivery = subtotal >= 2000 ? 0 : 50;
+
+    let total = subtotal - discount + delivery;
+
+    alert(
+        "Order placed successfully! 🎉\n\n" +
+        "Your Total: " + money(total) +
+        "\nThank you for shopping with ShopEase!"
+    );
+
+    cart = [];
+
+    couponApplied = false;
+
+    document.getElementById("coupon").value = "";
+
+    document.getElementById("couponMessage").textContent = "";
+
+    updateCart();
+}
+
+
+// ======================================
+// 19. BACK TO TOP
+// ======================================
+
+window.addEventListener("scroll",function() {
+
+    let btn = document.getElementById("topButton");
+
+    btn.style.display = window.scrollY > 300 ? "block" : "none";
+
+});
+
+
+// ======================================
+// 20. INITIALIZE WEBSITE
+// ======================================
+
+if(localStorage.getItem("shopTheme") === "light") {
+
+    document.body.classList.add("light");
+
+    document.getElementById("themeBtn").textContent = "🌙";
+}
+
+renderCategories();
+
+renderProducts();
+
+updateCart();
+
+renderWishlist();
+
+renderCompare();
+
+renderRecent();
+
+</script>
+
+</body>
+</html>
